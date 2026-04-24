@@ -1,0 +1,143 @@
+/home/heman/ryu310/lib/python3.10/site-packages/ryu/lib/hub.py:30: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app static_routing_controller.py
+loading app ryu.controller.ofp_handler
+instantiating app static_routing_controller.py of StaticRoutingController
+instantiating app ryu.controller.ofp_handler of OFPHandler
+BRICK StaticRoutingController
+  CONSUMES EventOFPPacketIn
+  CONSUMES EventOFPSwitchFeatures
+BRICK ofp_event
+  PROVIDES EventOFPPacketIn TO {'StaticRoutingController': {'main'}}
+  PROVIDES EventOFPSwitchFeatures TO {'StaticRoutingController': {'config'}}
+  CONSUMES EventOFPEchoReply
+  CONSUMES EventOFPEchoRequest
+  CONSUMES EventOFPErrorMsg
+  CONSUMES EventOFPHello
+  CONSUMES EventOFPPortDescStatsReply
+  CONSUMES EventOFPPortStatus
+  CONSUMES EventOFPSwitchFeatures
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7ef321edf2b0> address:('127.0.0.1', 49116)
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7ef321ededa0> address:('127.0.0.1', 49120)
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7ef321ede710> address:('127.0.0.1', 49134)
+hello ev <ryu.controller.ofp_event.EventOFPHello object at 0x7ef321f08160>
+move onto config mode
+connected socket:<eventlet.greenio.base.GreenSocket object at 0x7ef321f08b20> address:('127.0.0.1', 49138)
+hello ev <ryu.controller.ofp_event.EventOFPHello object at 0x7ef321f09cf0>
+move onto config mode
+hello ev <ryu.controller.ofp_event.EventOFPHello object at 0x7ef321f09ea0>
+move onto config mode
+EVENT ofp_event->StaticRoutingController EventOFPSwitchFeatures
+switch features ev version=0x4,msg_type=0x6,msg_len=0x20,xid=0xd438da09,OFPSwitchFeatures(auxiliary_id=0,capabilities=79,datapath_id=1,n_buffers=0,n_tables=254)
+✔  Switch s1 connected  (DPID=0000000000000001)
+Waiting for switch(es): ['s2', 's3']
+EVENT ofp_event->StaticRoutingController EventOFPSwitchFeatures
+switch features ev version=0x4,msg_type=0x6,msg_len=0x20,xid=0xa474bae2,OFPSwitchFeatures(auxiliary_id=0,capabilities=79,datapath_id=3,n_buffers=0,n_tables=254)
+EVENT ofp_event->StaticRoutingController EventOFPSwitchFeatures
+switch features ev version=0x4,msg_type=0x6,msg_len=0x20,xid=0xdc52b980,OFPSwitchFeatures(auxiliary_id=0,capabilities=79,datapath_id=2,n_buffers=0,n_tables=254)
+✔  Switch s3 connected  (DPID=0000000000000003)
+Waiting for switch(es): ['s2']
+✔  Switch s2 connected  (DPID=0000000000000002)
+============================================================
+Installing static flows ...
+Scenario A: h1 → h2  (s1→s2→s3)
+Scenario B: h2 → h1  (s3→s2→s1)
+============================================================
+[Scenario A] Flows installed: s1→s2→s3→h2
+[Scenario B] Flows installed: s3→s2→s1→h1
+============================================================
+✔  Static routing fully configured.
+============================================================
+move onto main mode
+move onto main mode
+move onto main mode
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=33:33:ff:00:00:01
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:ff:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:ff:73:c8:48
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port1  src=66:21:7a:2f:e9:eb  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:ff:55:53:a3
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port1  src=d2:76:df:07:82:dc  dst=33:33:00:00:00:16
+PacketIn  s3 port1  src=d2:76:df:07:82:dc  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port1  src=66:21:7a:2f:e9:eb  dst=33:33:00:00:00:16
+PacketIn  s2 port1  src=66:21:7a:2f:e9:eb  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port1  src=66:21:7a:2f:e9:eb  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=33:33:00:00:00:16
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:00:00:00:16
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:00:00:00:16
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:00:00:00:16
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port1  src=d2:76:df:07:82:dc  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:00:00:00:16
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=ff:ff:ff:ff:ff:ff
+ARP reply: 10.0.0.2 is-at 00:00:00:00:00:02  (s1 port1)
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=ff:ff:ff:ff:ff:ff
+ARP reply: 10.0.0.1 is-at 00:00:00:00:00:01  (s3 port2)
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port1  src=66:21:7a:2f:e9:eb  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port1  src=d2:76:df:07:82:dc  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port1  src=66:21:7a:2f:e9:eb  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port2  src=ee:61:1d:73:c8:48  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s1 port1  src=00:00:00:00:00:01  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s2 port2  src=fa:a3:bb:55:53:a3  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port1  src=d2:76:df:07:82:dc  dst=33:33:00:00:00:02
+EVENT ofp_event->StaticRoutingController EventOFPPacketIn
+PacketIn  s3 port2  src=00:00:00:00:00:02  dst=33:33:00:00:00:02
